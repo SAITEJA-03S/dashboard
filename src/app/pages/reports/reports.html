@@ -1,0 +1,126 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+
+  <div class="page-header">
+    <h2>
+      <span class="material-icons">bar_chart</span>
+      Reports Dashboard
+    </h2>
+
+    <div class="filters">
+      <span class="material-icons">date_range</span>
+      <select>
+        <option>Last 7 Days</option>
+        <option>Last 30 Days</option>
+        <option>This Year</option>
+      </select>
+    </div>
+  </div>
+  <div class="report-cards">
+
+    <div class="card growth">
+      <div class="card-top">
+        <span class="material-icons">trending_up</span>
+        <span class="badge positive">+18%</span>
+      </div>
+      <h3>Monthly Growth</h3>
+      <h2>18%</h2>
+      <p>Compared to last month</p>
+    </div>
+
+    <div class="card revenue">
+      <div class="card-top">
+        <span class="material-icons">attach_money</span>
+        <span class="badge positive">+12%</span>
+      </div>
+      <h3>Total Revenue</h3>
+      <h2>$24,000</h2>
+      <p>Revenue this period</p>
+    </div>
+
+    <div class="card orders">
+      <div class="card-top">
+        <span class="material-icons">shopping_cart</span>
+        <span class="badge neutral">+5%</span>
+      </div>
+      <h3>Total Orders</h3>
+      <h2>1,200</h2>
+      <p>Orders processed</p>
+    </div>
+
+    <div class="card users">
+      <div class="card-top">
+        <span class="material-icons">group</span>
+        <span class="badge negative">-2%</span>
+      </div>
+      <h3>New Users</h3>
+      <h2>320</h2>
+      <p>User registrations</p>
+    </div>
+
+  </div>
+  <div class="charts-section">
+
+    <div class="chart-box">
+      <h3>
+        <span class="material-icons">show_chart</span>
+        Revenue Overview
+      </h3>
+      <canvas id="reportChart"></canvas>
+    </div>
+
+    <div class="chart-box small">
+      <h3>
+        <span class="material-icons">pie_chart</span>
+        Sales Distribution
+      </h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+  </div>
+  <div class="table-section">
+
+    <h3>
+      <span class="material-icons">table_chart</span>
+      Top Performing Products
+    </h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Sales</th>
+          <th>Revenue</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Product A</td>
+          <td>320</td>
+          <td>$5,000</td>
+          <td><span class="status active">Active</span></td>
+        </tr>
+
+        <tr>
+          <td>Product B</td>
+          <td>210</td>
+          <td>$3,200</td>
+          <td><span class="status pending">Pending</span></td>
+        </tr>
+
+        <tr>
+          <td>Product C</td>
+          <td>150</td>
+          <td>$2,100</td>
+          <td><span class="status inactive">Inactive</span></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

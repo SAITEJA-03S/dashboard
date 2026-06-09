@@ -1,0 +1,57 @@
+.sidebar{
+width:240px;
+height:100vh;
+background:#0f172a;
+color:white;
+position:fixed;
+padding:20px;
+font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, Times, serif;
+font-size: 18px;
+margin-top: 40px;
+
+}
+
+.logo{
+margin-bottom:40px;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar li{
+padding:12px;
+margin-bottom:10px;
+cursor:pointer;
+border-radius:6px;
+}
+
+.sidebar li:hover{
+background:#1e293b;
+}
+.menu{
+list-style:none;
+padding:0;
+}
+
+.menu li{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 15px;
+margin:8px 0;
+cursor:pointer;
+border-radius:8px;
+transition:0.3s;
+color:#cbd5e1;
+}
+
+.menu li:hover{
+background:#1e293b;
+color:white;
+}
+
+.material-icons{
+font-size:20px;
+}

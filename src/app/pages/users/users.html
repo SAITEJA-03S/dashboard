@@ -1,0 +1,76 @@
+<app-navbar></app-navbar>
+
+<div class="users-container">
+  <div class="users-header">
+    <h2>
+      <span class="material-icons">group</span>
+      Users Management
+    </h2>
+
+    <div class="actions">
+      <div class="input-box">
+        <span class="material-icons">person</span>
+        <input type="text" placeholder="Name" [(ngModel)]="name" />
+      </div>
+
+      <div class="input-box">
+        <span class="material-icons">email</span>
+        <input type="email" placeholder="Email" [(ngModel)]="email" />
+      </div>
+
+      <div class="input-box">
+        <span class="material-icons">badge</span>
+        <input type="text" placeholder="Role" [(ngModel)]="role" />
+      </div>
+
+      <button class="add-btn" (click)="addUser()">
+        <span class="material-icons">person_add</span>
+        Add User
+      </button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th><span class="material-icons">person</span> Name</th>
+          <th><span class="material-icons">email</span> Email</th>
+          <th><span class="material-icons">badge</span> Role</th>
+          <th><span class="material-icons">verified</span> Status</th>
+          <th><span class="material-icons">settings</span> Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+
+          <td>{{ user.name }}</td>
+
+          <td>{{ user.email }}</td>
+
+          <td>{{ user.role }}</td>
+
+          <td>
+            <span class="status active">
+              <span class="material-icons">check_circle</span>
+              Active
+            </span>
+          </td>
+
+          <td class="actions">
+            <button class="edit-btn">
+              <span class="material-icons">edit</span>
+            </button>
+
+            <button class="delete-btn" (click)="deleteUser(user.id)">
+              <span class="material-icons">delete</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

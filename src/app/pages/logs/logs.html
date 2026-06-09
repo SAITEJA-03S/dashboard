@@ -1,0 +1,121 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+  
+  <div class="page-header">
+    <h2>
+      <span class="material-icons">history</span>
+      Activity Logs
+    </h2>
+
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input type="text" placeholder="Search logs..." />
+    </div>
+  </div>
+  <div class="filter-tabs">
+    <button class="active">All</button>
+    <button>Login</button>
+    <button>Actions</button>
+    <button>Errors</button>
+  </div>
+
+  <div class="timeline">
+    
+    <div class="log-item success">
+      <div class="icon">
+        <span class="material-icons">login</span>
+      </div>
+
+      <div class="log-content">
+        <h4>User Login</h4>
+        <p>Admin logged into the system</p>
+        <span class="time">2 mins ago</span>
+      </div>
+    </div>
+
+    <div class="log-item info">
+      <div class="icon">
+        <span class="material-icons">edit</span>
+      </div>
+
+      <div class="log-content">
+        <h4>Profile Updated</h4>
+        <p>User updated profile details</p>
+        <span class="time">10 mins ago</span>
+      </div>
+    </div>
+
+    <div class="log-item warning">
+      <div class="icon">
+        <span class="material-icons">delete</span>
+      </div>
+
+      <div class="log-content">
+        <h4>User Deleted</h4>
+        <p>A user account was removed</p>
+        <span class="time">30 mins ago</span>
+      </div>
+    </div>
+
+    <div class="log-item error">
+      <div class="icon">
+        <span class="material-icons">error</span>
+      </div>
+
+      <div class="log-content">
+        <h4>System Error</h4>
+        <p>Failed to load analytics data</p>
+        <span class="time">1 hour ago</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <h3>
+      <span class="material-icons">table_chart</span>
+      Detailed Logs
+    </h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>10:30 AM</td>
+          <td>Admin</td>
+          <td>Login</td>
+          <td><span class="status success">Success</span></td>
+        </tr>
+
+        <tr>
+          <td>10:45 AM</td>
+          <td>John</td>
+          <td>Update Profile</td>
+          <td><span class="status info">Updated</span></td>
+        </tr>
+
+        <tr>
+          <td>11:00 AM</td>
+          <td>Admin</td>
+          <td>Delete User</td>
+          <td><span class="status warning">Deleted</span></td>
+        </tr>
+
+        <tr>
+          <td>11:30 AM</td>
+          <td>System</td>
+          <td>Error</td>
+          <td><span class="status error">Failed</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+.users-container {
+  margin-left: 250px;
+  padding: 30px;
+  background: #f1f5f9;
+  min-height: 100vh;
+}
+.users-header {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.users-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  gap: 6px;
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+}
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.table-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th {
+  text-align: left;
+  padding: 12px;
+  background: #f8fafc;
+}
+
+.users-table td {
+  padding: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.active {
+  color: #22c55e;
+}
+.actions button {
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #3b82f6;
+  color: white;
+  margin-right: 5px;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+}
+.material-icons {
+  font-size: 18px;
+}
