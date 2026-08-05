@@ -53,8 +53,8 @@
 .purple { color: #6366f1; }
 .orange { color: #f59e0b; }
 
-.card-sub { font-size: 0.8rem; color: var(--text-muted); }
-.card-val { font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin: 2px 0; }
+.card-sub { font-size: 0.775rem; color: var(--accent-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.card-val { font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin: 2px 0; }
 .card-note { font-size: 0.75rem; color: var(--text-muted); }
 
 .charts-grid {

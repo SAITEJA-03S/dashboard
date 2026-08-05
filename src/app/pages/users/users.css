@@ -91,22 +91,25 @@
 }
 
 .user-full-name {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-main);
+  font-size: 0.925rem;
 }
 
 .user-id {
-  font-size: 0.75rem;
+  font-size: 0.775rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .role-pill {
   background: var(--bg-card-hover);
   border: 1px solid var(--border-color);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
-  color: var(--text-main);
+  font-weight: 700;
+  color: var(--accent-primary);
 }
 
 .actions-cell {

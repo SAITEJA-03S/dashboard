@@ -125,8 +125,8 @@
 }
 
 .faq-question {
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.925rem;
+  font-weight: 800;
   color: var(--text-main);
 }
 
@@ -137,6 +137,7 @@
 .faq-answer {
   padding: 0 18px 14px;
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--text-muted);
   border-top: 1px solid var(--border-color);
   background: var(--bg-card);

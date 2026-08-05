@@ -112,7 +112,7 @@
 
 .notif-title {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-main);
 }
 
@@ -125,12 +125,14 @@
 
 .notif-msg {
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .notif-time {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--accent-primary);
 }
 
 .notif-actions {
