@@ -1,60 +1,142 @@
-<app-navbar></app-navbar>
+<div class="admin-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Executive Control Panel</h1>
+      <p class="page-subtitle">High-level enterprise metrics, infrastructure status, and quarterly performance.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary">
+        <span class="material-icons">refresh</span> Sync Data
+      </button>
+      <button class="btn-primary">
+        <span class="material-icons">security</span> Security Audit
+      </button>
+    </div>
+  </div>
 
-<div class="dashboard">
-  <div class="main">
-    <h1>Dashboard</h1>
-
-    <div class="cards">
-      <div class="card earning">
-        <h3>Earning</h3>
-        <h2>$ 628</h2>
+  <!-- Key Metric Summary Cards -->
+  <div class="admin-cards-grid">
+    <div class="pro-card summary-card">
+      <div class="card-icon earning-icon">
+        <span class="material-icons">attach_money</span>
       </div>
-
-      <div class="card">
-        <h3>Share</h3>
-        <h2>2434</h2>
-      </div>
-
-      <div class="card">
-        <h3>Likes</h3>
-        <h2>1259</h2>
-      </div>
-
-      <div class="card">
-        <h3>Rating</h3>
-        <h2>8.5</h2>
+      <div>
+        <span class="card-label">Quarterly Earning</span>
+        <h2 class="card-val">$81,420</h2>
+        <span class="badge badge-success">+18.4% vs Q1</span>
       </div>
     </div>
 
-    <div class="charts">
-      <div class="chart-box">
-        <h3>Result</h3>
-
-        <canvas id="barChart"></canvas>
+    <div class="pro-card summary-card">
+      <div class="card-icon share-icon">
+        <span class="material-icons">share</span>
       </div>
-
-      <div class="progress-box">
-        <canvas id="progressChart"></canvas>
-
-        <p>45%</p>
+      <div>
+        <span class="card-label">Active Deployments</span>
+        <h2 class="card-val">2,434</h2>
+        <span class="badge badge-info">100% Up</span>
       </div>
     </div>
 
-    <div class="bottom">
-      <div class="area-chart">
-        <canvas id="areaChart"></canvas>
+    <div class="pro-card summary-card">
+      <div class="card-icon likes-icon">
+        <span class="material-icons">favorite</span>
       </div>
+      <div>
+        <span class="card-label">Platform Engagement</span>
+        <h2 class="card-val">12,590</h2>
+        <span class="badge badge-success">+24.1%</span>
+      </div>
+    </div>
 
-      <div class="calendar">
-        <h3>Calendar</h3>
+    <div class="pro-card summary-card">
+      <div class="card-icon rating-icon">
+        <span class="material-icons">star</span>
+      </div>
+      <div>
+        <span class="card-label">Satisfaction Score</span>
+        <h2 class="card-val">9.8 / 10</h2>
+        <span class="badge badge-warning">Top 5%</span>
+      </div>
+    </div>
+  </div>
 
-        <div class="calendar-grid">
-          <span>1</span><span>2</span><span>3</span> <span>4</span><span>5</span><span>6</span>
-          <span>7</span><span>8</span><span>9</span> <span>10</span><span>11</span><span>12</span>
+  <!-- Mid Row: Financial Bar Chart & Goal Doughnut -->
+  <div class="mid-grid">
+    <div class="pro-card chart-card">
+      <div class="card-header-flex">
+        <div>
+          <h3>Quarterly Revenue vs Target</h3>
+          <span class="sub-text">Actual vs projected financial benchmarks</span>
         </div>
-
-        <button>Check Now</button>
       </div>
+      <div class="canvas-wrapper">
+        <canvas #barCanvas></canvas>
+      </div>
+    </div>
+
+    <div class="pro-card gauge-card">
+      <h3>Annual Target Progress</h3>
+      <div class="gauge-box">
+        <canvas #progressCanvas></canvas>
+        <div class="gauge-center font-mono">
+          <span class="gauge-percent">78%</span>
+          <span class="gauge-sub">Achieved</span>
+        </div>
+      </div>
+      <p class="gauge-note">On track to exceed annual revenue targets by Q4.</p>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Infrastructure Health & Calendar -->
+  <div class="bottom-grid">
+    <!-- Infrastructure Health Progress -->
+    <div class="pro-card health-card">
+      <div class="card-header-flex">
+        <div>
+          <h3>Infrastructure Health & Latency</h3>
+          <span class="sub-text">Realtime system node monitoring</span>
+        </div>
+        <span class="badge badge-success">All Systems Operational</span>
+      </div>
+
+      <div class="health-list">
+        <div class="health-item" *ngFor="let node of systemHealth">
+          <div class="health-info">
+            <span class="node-name">{{ node.name }}</span>
+            <span class="node-status">{{ node.status }}</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" [style.width.%]="node.value" [style.background-color]="node.color"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar Grid Widget -->
+    <div class="pro-card calendar-card">
+      <div class="card-header-flex">
+        <h3>System Calendar</h3>
+        <span class="sub-text">August 2026</span>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="cal-day-name">M</div><div class="cal-day-name">T</div><div class="cal-day-name">W</div>
+        <div class="cal-day-name">T</div><div class="cal-day-name">F</div><div class="cal-day-name">S</div><div class="cal-day-name">S</div>
+
+        <div 
+          class="cal-day" 
+          *ngFor="let day of daysInMonth" 
+          [class.today]="day === currentDay"
+        >
+          {{ day }}
+        </div>
+      </div>
+
+      <button class="btn-primary w-full mt-4">
+        <span class="material-icons">event</span> Schedule Maintenance
+      </button>
     </div>
   </div>
 </div>

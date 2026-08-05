@@ -1,44 +1,111 @@
-<app-navbar></app-navbar>
-
-<div class="analytics-container">
-  
-  <h2>
-    <span class="material-icons">insights</span>
-   Dashboard
-  </h2>
-  <div class="cards">
-    <div class="card">
-      <span class="material-icons icon users">group</span>
-      <div>
-        <h3>Total Users</h3>
-        <p>1,240</p>
-      </div>
+<div class="dashboard-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Executive Dashboard</h1>
+      <p class="page-subtitle">Welcome back, Saiteja! Here is your business overview for today.</p>
     </div>
-
-    <div class="card">
-      <span class="material-icons icon orders">shopping_cart</span>
-      <div>
-        <h3>Total Orders</h3>
-        <p>320</p>
-      </div>
+    <div class="header-actions">
+      <button class="btn-secondary">
+        <span class="material-icons">filter_alt</span> Filter
+      </button>
+      <button class="btn-primary">
+        <span class="material-icons">download</span> Export Report
+      </button>
     </div>
+  </div>
 
-    <div class="card">
-      <span class="material-icons icon revenue">payments</span>
-      <div>
-        <h3>Revenue</h3>
-        <p>$12,000</p>
+  <!-- KPI Cards Grid -->
+  <div class="metrics-grid">
+    <div class="pro-card metric-card" *ngFor="let item of metrics">
+      <div class="metric-top">
+        <div class="icon-shape" [style.background-color]="item.color + '1a'" [style.color]="item.color">
+          <span class="material-icons">{{ item.icon }}</span>
+        </div>
+        <span class="badge" [ngClass]="item.isPositive ? 'badge-success' : 'badge-danger'">
+          {{ item.change }}
+        </span>
+      </div>
+      <div class="metric-info">
+        <span class="metric-title">{{ item.title }}</span>
+        <h3 class="metric-value">{{ item.value }}</h3>
       </div>
     </div>
   </div>
-  <div class="chart-card">
-    <div class="chart-header">
-      <h3>
-        <span class="material-icons">bar_chart</span>
-        Sales Overview
-      </h3>
+
+  <!-- Analytics & Charts Grid -->
+  <div class="charts-grid">
+    <div class="pro-card chart-card main-chart">
+      <div class="chart-header">
+        <div>
+          <h3>Revenue & Growth Trends</h3>
+          <span class="chart-sub">Monthly financial performance breakdown</span>
+        </div>
+        <span class="badge badge-info">Realtime</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas #salesCanvas></canvas>
+      </div>
     </div>
 
-    <canvas id="salesChart"></canvas>
+    <div class="pro-card chart-card side-chart">
+      <div class="chart-header">
+        <div>
+          <h3>Traffic Channels</h3>
+          <span class="chart-sub">Customer acquisition sources</span>
+        </div>
+      </div>
+      <div class="canvas-wrapper doughnut-wrapper">
+        <canvas #conversionCanvas></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Transactions / Orders Table -->
+  <div class="pro-card table-card">
+    <div class="card-header">
+      <div>
+        <h3>Recent Transactions</h3>
+        <span class="chart-sub">Latest customer subscriptions and sales</span>
+      </div>
+      <button class="btn-secondary btn-sm">View All</button>
+    </div>
+    <div class="table-responsive">
+      <table class="pro-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td class="font-mono font-semibold">{{ order.id }}</td>
+            <td>
+              <div class="user-cell">
+                <span class="avatar-sm">{{ order.customer.charAt(0) }}</span>
+                <span>{{ order.customer }}</span>
+              </div>
+            </td>
+            <td>{{ order.product }}</td>
+            <td class="font-semibold">{{ order.amount }}</td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'badge-success': order.status === 'Completed',
+                'badge-warning': order.status === 'Processing',
+                'badge-info': order.status === 'Pending'
+              }">
+                {{ order.status }}
+              </span>
+            </td>
+            <td class="text-muted">{{ order.date }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>

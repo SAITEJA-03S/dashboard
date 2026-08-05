@@ -1,22 +1,55 @@
-<div class="navbar">
-  <div class="title">
-    <span class="material-icons logo-icon">admin_panel_settings</span>
-    <a routerLink="/admin">Admin Dashboard</a>
+<header class="navbar">
+  <div class="nav-left">
+    <button class="icon-btn mobile-menu-btn" (click)="toggleSidebar()" aria-label="Toggle Navigation">
+      <span class="material-icons">menu</span>
+    </button>
+    <a routerLink="/dashboard" class="brand-title">
+      <div class="logo-box">
+        <span class="material-icons">analytics</span>
+      </div>
+      <span class="brand-name">Pro<span class="brand-highlight">Dash</span></span>
+    </a>
   </div>
+
   <div class="search-box">
-    <span class="material-icons">search</span>
-    <input type="text" placeholder="Search..." />
+    <span class="material-icons search-icon">search</span>
+    <input 
+      type="text" 
+      placeholder="Search users, reports, logs..." 
+      [ngModel]="layoutService.searchQuery()"
+      (ngModelChange)="onSearchChange($event)"
+    />
   </div>
 
   <div class="nav-right">
-    
-    <span class="material-icons"> notifications</span>
+    <!-- Theme Toggle -->
+    <button class="icon-btn theme-toggle" (click)="toggleTheme()" [title]="layoutService.isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      <span class="material-icons">{{ layoutService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</span>
+    </button>
 
-    <span class="material-icons">settings</span>
+    <!-- Notifications Link -->
+    <a routerLink="/notifications" class="icon-btn nav-icon-link" title="Notifications">
+      <span class="material-icons">notifications</span>
+      <span class="notification-badge" *ngIf="layoutService.unreadNotificationsCount() > 0">
+        {{ layoutService.unreadNotificationsCount() }}
+      </span>
+    </a>
 
-    <div class="profile">
-      <span class="material-icons">logout</span>
-      <a routerLink="/login">Logout</a>
+    <!-- Settings Link -->
+    <a routerLink="/settings" class="icon-btn nav-icon-link" title="Settings">
+      <span class="material-icons">settings</span>
+    </a>
+
+    <!-- User Profile Avatar Pill -->
+    <div class="profile-pill">
+      <div class="avatar-box">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Admin Avatar" />
+        <span class="online-indicator"></span>
+      </div>
+      <div class="user-info">
+        <span class="user-name">Saiteja</span>
+        <span class="user-role">Administrator</span>
+      </div>
     </div>
   </div>
-</div>
+</header>

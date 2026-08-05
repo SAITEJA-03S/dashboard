@@ -1,56 +1,110 @@
 import { Component } from '@angular/core';
-import { Navbar } from "../../layout/navbar/navbar";
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgFor } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
-
-
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  status: 'Active' | 'Pending' | 'Inactive';
+  lastActive: string;
+}
 
 @Component({
   selector: 'app-users',
-   standalone: true,
-  imports: [NgFor, Navbar,FormsModule],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './users.html',
   styleUrl: './users.css',
 })
 export class UsersComponent {
+  users: User[] = [
+    { id: 1, name: 'Sarah Jenkins', email: 'sarah.j@company.com', role: 'System Admin', status: 'Active', lastActive: 'Just now' },
+    { id: 2, name: 'Alex Rivera', email: 'alex.r@company.com', role: 'Product Manager', status: 'Active', lastActive: '5 mins ago' },
+    { id: 3, name: 'Michael Chen', email: 'm.chen@company.com', role: 'Lead Developer', status: 'Active', lastActive: '12 mins ago' },
+    { id: 4, name: 'Emily Davis', email: 'emily.d@company.com', role: 'UX Designer', status: 'Pending', lastActive: '1 hour ago' },
+    { id: 5, name: 'David Miller', email: 'd.miller@company.com', role: 'Editor', status: 'Inactive', lastActive: '2 days ago' }
+  ];
 
-users = [
+  filterQuery = '';
+  selectedRole = 'All';
+  selectedStatus = 'All';
 
-{ id:1, name:'John Smith', email:'john@gmail.com', role:'Admin' },
+  // Modal State
+  showModal = false;
+  editingUser: User | null = null;
 
-{ id:2, name:'David Miller', email:'david@gmail.com', role:'Editor' },
+  name = '';
+  email = '';
+  role = 'User';
+  status: 'Active' | 'Pending' | 'Inactive' = 'Active';
 
-{ id:3, name:'Sarah Johnson', email:'sarah@gmail.com', role:'User' },
+  get filteredUsers(): User[] {
+    return this.users.filter(user => {
+      const matchesSearch = 
+        user.name.toLowerCase().includes(this.filterQuery.toLowerCase()) ||
+        user.email.toLowerCase().includes(this.filterQuery.toLowerCase()) ||
+        user.role.toLowerCase().includes(this.filterQuery.toLowerCase());
+      
+      const matchesRole = this.selectedRole === 'All' || user.role === this.selectedRole;
+      const matchesStatus = this.selectedStatus === 'All' || user.status === this.selectedStatus;
 
+      return matchesSearch && matchesRole && matchesStatus;
+    });
+  }
 
-]
+  openAddModal() {
+    this.editingUser = null;
+    this.name = '';
+    this.email = '';
+    this.role = 'User';
+    this.status = 'Active';
+    this.showModal = true;
+  }
 
-deleteUser(id:number){
+  openEditModal(user: User) {
+    this.editingUser = user;
+    this.name = user.name;
+    this.email = user.email;
+    this.role = user.role;
+    this.status = user.status;
+    this.showModal = true;
+  }
 
-this.users = this.users.filter(user => user.id !== id)
+  closeModal() {
+    this.showModal = false;
+  }
 
-}
-name:string='';
-email:string='';
-role:string='';
+  saveUser() {
+    if (!this.name.trim() || !this.email.trim()) return;
 
-addUser(){
+    if (this.editingUser) {
+      this.editingUser.name = this.name;
+      this.editingUser.email = this.email;
+      this.editingUser.role = this.role;
+      this.editingUser.status = this.status;
+    } else {
+      const newUser: User = {
+        id: Date.now(),
+        name: this.name,
+        email: this.email,
+        role: this.role,
+        status: this.status,
+        lastActive: 'Just now'
+      };
+      this.users.unshift(newUser);
+    }
+    this.closeModal();
+  }
 
+  deleteUser(id: number) {
+    if (confirm('Are you sure you want to delete this user?')) {
+      this.users = this.users.filter(u => u.id !== id);
+    }
+  }
 
-const newUser = {
-id: this.users.length + 1,
-name: this.name,
-email: this.email,
-role: this.role
-};
-
-this.users.push(newUser);
-
-this.name='';
-this.email='';
-this.role='';
-
-}
-
+  getUserInitials(name: string): string {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  }
 }

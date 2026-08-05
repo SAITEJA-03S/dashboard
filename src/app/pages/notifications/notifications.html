@@ -1,93 +1,91 @@
-<app-navbar></app-navbar>
-
-<div class="page">
-
+<div class="notifications-page">
+  <!-- Page Header -->
   <div class="page-header">
-    <h2>
-      <span class="material-icons">notifications</span>
-      Notifications
-    </h2>
+    <div>
+      <h1 class="page-title">Notifications Center</h1>
+      <p class="page-subtitle">Real-time alerts, system updates, and task activity.</p>
+    </div>
+    <button class="btn-secondary" (click)="markAllAsRead()">
+      <span class="material-icons">done_all</span> Mark All as Read
+    </button>
+  </div>
 
-    <div class="actions">
-      <button class="mark-all">
-        <span class="material-icons">done_all</span>
-        Mark all as read
+  <!-- Filter Tabs -->
+  <div class="pro-card filter-card">
+    <div class="tab-buttons">
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'All'" 
+        (click)="activeTab = 'All'"
+      >
+        All <span class="tab-badge">{{ items.length }}</span>
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'Unread'" 
+        (click)="activeTab = 'Unread'"
+      >
+        Unread <span class="tab-badge badge-danger-tab">{{ layoutService.unreadNotificationsCount() }}</span>
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'Important'" 
+        (click)="activeTab = 'Important'"
+      >
+        Important
       </button>
     </div>
   </div>
-  <div class="filter-tabs">
-    <button class="active">All</button>
-    <button>Unread</button>
-    <button>Important</button>
-  </div>
 
-  <div class="notification-list">
-
-    <div class="notification-item unread success">
-      <div class="icon">
-        <span class="material-icons">person_add</span>
+  <!-- Notification Items List -->
+  <div class="notifications-list">
+    <div 
+      class="pro-card notif-item" 
+      *ngFor="let item of filteredItems"
+      [class.unread]="!item.isRead"
+      [class.type-success]="item.type === 'success'"
+      [class.type-warning]="item.type === 'warning'"
+      [class.type-error]="item.type === 'error'"
+      [class.type-info]="item.type === 'info'"
+    >
+      <div class="notif-left">
+        <div class="type-icon-box">
+          <span class="material-icons">{{ item.icon }}</span>
+        </div>
+        <div class="notif-content">
+          <div class="notif-head">
+            <h4 class="notif-title">{{ item.title }}</h4>
+            <span class="badge badge-danger" *ngIf="item.isImportant">High Priority</span>
+            <span class="unread-dot" *ngIf="!item.isRead"></span>
+          </div>
+          <p class="notif-msg">{{ item.message }}</p>
+          <span class="notif-time">{{ item.time }}</span>
+        </div>
       </div>
 
-      <div class="content">
-        <h4>New User Registered</h4>
-        <p>A new user has joined your platform</p>
-        <span class="time">2 mins ago</span>
-      </div>
-
-      <div class="actions">
-        <span class="material-icons">done</span>
-        <span class="material-icons">delete</span>
-      </div>
-    </div>
-    <div class="notification-item warning">
-      <div class="icon">
-        <span class="material-icons">warning</span>
-      </div>
-
-      <div class="content">
-        <h4>Server Load High</h4>
-        <p>Your server usage reached 90%</p>
-        <span class="time">10 mins ago</span>
-      </div>
-
-      <div class="actions">
-        <span class="material-icons">done</span>
-        <span class="material-icons">delete</span>
-      </div>
-    </div>
-
-    <div class="notification-item error">
-      <div class="icon">
-        <span class="material-icons">error</span>
-      </div>
-
-      <div class="content">
-        <h4>Payment Failed</h4>
-        <p>Transaction was unsuccessful</p>
-        <span class="time">1 hour ago</span>
-      </div>
-
-      <div class="actions">
-        <span class="material-icons">done</span>
-        <span class="material-icons">delete</span>
+      <div class="notif-actions">
+        <button 
+          class="action-icon-btn check-icon" 
+          *ngIf="!item.isRead" 
+          (click)="markAsRead(item)" 
+          title="Mark as read"
+        >
+          <span class="material-icons">check</span>
+        </button>
+        <button 
+          class="action-icon-btn delete-icon" 
+          (click)="deleteItem(item.id)" 
+          title="Delete notification"
+        >
+          <span class="material-icons">delete_outline</span>
+        </button>
       </div>
     </div>
 
-    <div class="notification-item info">
-      <div class="icon">
-        <span class="material-icons">update</span>
-      </div>
-
-      <div class="content">
-        <h4>System Update</h4>
-        <p>New features have been added</p>
-        <span class="time">Yesterday</span>
-      </div>
-
-      <div class="actions">
-        <span class="material-icons">done</span>
-        <span class="material-icons">delete</span>
-      </div>
+    <div class="pro-card empty-card" *ngIf="filteredItems.length === 0">
+      <span class="material-icons empty-icon">notifications_off</span>
+      <h3>No Notifications Here</h3>
+      <p class="text-muted">You're all caught up!</p>
     </div>
   </div>
 </div>

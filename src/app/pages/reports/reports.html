@@ -1,126 +1,138 @@
-<app-navbar></app-navbar>
-
-<div class="page">
-
+<div class="reports-page">
+  <!-- Page Header -->
   <div class="page-header">
-    <h2>
-      <span class="material-icons">bar_chart</span>
-      Reports Dashboard
-    </h2>
-
-    <div class="filters">
-      <span class="material-icons">date_range</span>
-      <select>
-        <option>Last 7 Days</option>
-        <option>Last 30 Days</option>
-        <option>This Year</option>
-      </select>
+    <div>
+      <h1 class="page-title">Financial & Performance Reports</h1>
+      <p class="page-subtitle">Comprehensive financial summaries, product revenue breakdowns, and quarterly audits.</p>
+    </div>
+    <div class="header-actions">
+      <div class="select-wrapper">
+        <span class="material-icons">calendar_today</span>
+        <select [(ngModel)]="selectedPeriod">
+          <option>Last 7 Days</option>
+          <option>Last 30 Days</option>
+          <option>This Year</option>
+        </select>
+      </div>
+      <button class="btn-primary" (click)="downloadReport()">
+        <span class="material-icons">file_download</span> Generate PDF / CSV
+      </button>
     </div>
   </div>
-  <div class="report-cards">
 
-    <div class="card growth">
-      <div class="card-top">
-        <span class="material-icons">trending_up</span>
-        <span class="badge positive">+18%</span>
-      </div>
-      <h3>Monthly Growth</h3>
-      <h2>18%</h2>
-      <p>Compared to last month</p>
-    </div>
-
-    <div class="card revenue">
-      <div class="card-top">
-        <span class="material-icons">attach_money</span>
-        <span class="badge positive">+12%</span>
-      </div>
-      <h3>Total Revenue</h3>
-      <h2>$24,000</h2>
-      <p>Revenue this period</p>
-    </div>
-
-    <div class="card orders">
-      <div class="card-top">
-        <span class="material-icons">shopping_cart</span>
-        <span class="badge neutral">+5%</span>
-      </div>
-      <h3>Total Orders</h3>
-      <h2>1,200</h2>
-      <p>Orders processed</p>
-    </div>
-
-    <div class="card users">
-      <div class="card-top">
-        <span class="material-icons">group</span>
-        <span class="badge negative">-2%</span>
-      </div>
-      <h3>New Users</h3>
-      <h2>320</h2>
-      <p>User registrations</p>
-    </div>
-
-  </div>
-  <div class="charts-section">
-
-    <div class="chart-box">
-      <h3>
-        <span class="material-icons">show_chart</span>
-        Revenue Overview
-      </h3>
-      <canvas id="reportChart"></canvas>
-    </div>
-
-    <div class="chart-box small">
-      <h3>
-        <span class="material-icons">pie_chart</span>
-        Sales Distribution
-      </h3>
-      <canvas id="pieChart"></canvas>
-    </div>
-
-  </div>
-  <div class="table-section">
-
-    <h3>
-      <span class="material-icons">table_chart</span>
-      Top Performing Products
-    </h3>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Sales</th>
-          <th>Revenue</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td>Product A</td>
-          <td>320</td>
-          <td>$5,000</td>
-          <td><span class="status active">Active</span></td>
-        </tr>
-
-        <tr>
-          <td>Product B</td>
-          <td>210</td>
-          <td>$3,200</td>
-          <td><span class="status pending">Pending</span></td>
-        </tr>
-
-        <tr>
-          <td>Product C</td>
-          <td>150</td>
-          <td>$2,100</td>
-          <td><span class="status inactive">Inactive</span></td>
-        </tr>
-      </tbody>
-
-    </table>
-
+  <div class="toast-notice" *ngIf="exportMessage">
+    <span class="material-icons">check_circle</span> {{ exportMessage }}
   </div>
 
+  <!-- Report Overview Cards -->
+  <div class="report-cards-grid">
+    <div class="pro-card card-growth">
+      <div class="card-top">
+        <span class="material-icons card-icon green">trending_up</span>
+        <span class="badge badge-success">+18%</span>
+      </div>
+      <span class="card-sub">Monthly Growth</span>
+      <h2 class="card-val">+18.4%</h2>
+      <p class="card-note">Compared to prior month</p>
+    </div>
+
+    <div class="pro-card card-revenue">
+      <div class="card-top">
+        <span class="material-icons card-icon blue">payments</span>
+        <span class="badge badge-success">+12.5%</span>
+      </div>
+      <span class="card-sub">Total Revenue</span>
+      <h2 class="card-val">$53,250</h2>
+      <p class="card-note">Net revenue this period</p>
+    </div>
+
+    <div class="pro-card card-orders">
+      <div class="card-top">
+        <span class="material-icons card-icon purple">shopping_bag</span>
+        <span class="badge badge-info">+5.2%</span>
+      </div>
+      <span class="card-sub">Orders Processed</span>
+      <h2 class="card-val">1,065</h2>
+      <p class="card-note">Completed transactions</p>
+    </div>
+
+    <div class="pro-card card-users">
+      <div class="card-top">
+        <span class="material-icons card-icon orange">person_add</span>
+        <span class="badge badge-warning">Target Met</span>
+      </div>
+      <span class="card-sub">New Registrations</span>
+      <h2 class="card-val">320 Users</h2>
+      <p class="card-note">Converted leads</p>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="charts-grid">
+    <div class="pro-card chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Monthly Revenue Trajectory</h3>
+          <span class="sub-text">YTD income timeline</span>
+        </div>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas #reportCanvas></canvas>
+      </div>
+    </div>
+
+    <div class="pro-card chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Sales by Product</h3>
+          <span class="sub-text">Product portfolio share</span>
+        </div>
+      </div>
+      <div class="canvas-wrapper pie-wrapper">
+        <canvas #pieCanvas></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Performing Products Table -->
+  <div class="pro-card table-card">
+    <div class="card-header">
+      <h3>Top Performing Products</h3>
+      <span class="sub-text">Revenue and unit sales breakdown</span>
+    </div>
+    <div class="table-responsive">
+      <table class="pro-table">
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Units Sold</th>
+            <th>Gross Revenue</th>
+            <th>MoM Growth</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of products">
+            <td class="font-semibold">{{ p.name }}</td>
+            <td>{{ p.sales }}</td>
+            <td class="font-mono text-success">{{ p.revenue }}</td>
+            <td>
+              <span class="badge" [ngClass]="p.growth.startsWith('+') ? 'badge-success' : 'badge-danger'">
+                {{ p.growth }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'badge-success': p.status === 'Active',
+                'badge-warning': p.status === 'Pending',
+                'badge-danger': p.status === 'Inactive'
+              }">
+                {{ p.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

@@ -1,76 +1,161 @@
-<app-navbar></app-navbar>
+<div class="users-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">User Management</h1>
+      <p class="page-subtitle">Manage system users, access roles, and permissions.</p>
+    </div>
+    <button class="btn-primary" (click)="openAddModal()">
+      <span class="material-icons">person_add</span> Add New User
+    </button>
+  </div>
 
-<div class="users-container">
-  <div class="users-header">
-    <h2>
-      <span class="material-icons">group</span>
-      Users Management
-    </h2>
+  <!-- Filter & Search Toolbar -->
+  <div class="pro-card toolbar-card">
+    <div class="search-input-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Filter by name, email, or role..." 
+        [(ngModel)]="filterQuery"
+      />
+    </div>
 
-    <div class="actions">
-      <div class="input-box">
-        <span class="material-icons">person</span>
-        <input type="text" placeholder="Name" [(ngModel)]="name" />
-      </div>
-
-      <div class="input-box">
-        <span class="material-icons">email</span>
-        <input type="email" placeholder="Email" [(ngModel)]="email" />
-      </div>
-
-      <div class="input-box">
+    <div class="filter-controls">
+      <div class="select-wrapper">
         <span class="material-icons">badge</span>
-        <input type="text" placeholder="Role" [(ngModel)]="role" />
+        <select [(ngModel)]="selectedRole">
+          <option value="All">All Roles</option>
+          <option value="System Admin">System Admin</option>
+          <option value="Product Manager">Product Manager</option>
+          <option value="Lead Developer">Lead Developer</option>
+          <option value="UX Designer">UX Designer</option>
+          <option value="Editor">Editor</option>
+        </select>
       </div>
 
-      <button class="add-btn" (click)="addUser()">
-        <span class="material-icons">person_add</span>
-        Add User
-      </button>
+      <div class="select-wrapper">
+        <span class="material-icons">verified</span>
+        <select [(ngModel)]="selectedStatus">
+          <option value="All">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
     </div>
   </div>
 
-  <div class="table-card">
-    <table class="users-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th><span class="material-icons">person</span> Name</th>
-          <th><span class="material-icons">email</span> Email</th>
-          <th><span class="material-icons">badge</span> Role</th>
-          <th><span class="material-icons">verified</span> Status</th>
-          <th><span class="material-icons">settings</span> Actions</th>
-        </tr>
-      </thead>
+  <!-- Users Table Card -->
+  <div class="pro-card table-card">
+    <div class="table-responsive">
+      <table class="pro-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Last Active</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td>
+              <div class="user-profile-cell">
+                <div class="user-avatar-circle">
+                  {{ getUserInitials(user.name) }}
+                </div>
+                <div class="user-details">
+                  <span class="user-full-name">{{ user.name }}</span>
+                  <span class="user-id">ID: #USR-00{{ user.id }}</span>
+                </div>
+              </div>
+            </td>
+            <td>{{ user.email }}</td>
+            <td><span class="role-pill">{{ user.role }}</span></td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'badge-success': user.status === 'Active',
+                'badge-warning': user.status === 'Pending',
+                'badge-danger': user.status === 'Inactive'
+              }">
+                {{ user.status }}
+              </span>
+            </td>
+            <td class="text-muted">{{ user.lastActive }}</td>
+            <td class="text-right actions-cell">
+              <button class="action-icon-btn edit-icon" (click)="openEditModal(user)" title="Edit User">
+                <span class="material-icons">edit</span>
+              </button>
+              <button class="action-icon-btn delete-icon" (click)="deleteUser(user.id)" title="Delete User">
+                <span class="material-icons">delete</span>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="6" class="no-data-cell">
+              <span class="material-icons">person_off</span>
+              <p>No matching users found.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
-      <tbody>
-        <tr *ngFor="let user of users">
-          <td>{{ user.id }}</td>
+  <!-- User Modal Dialog -->
+  <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+    <div class="pro-card modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingUser ? 'Edit User Profile' : 'Create New User' }}</h3>
+        <button class="icon-btn-sm" (click)="closeModal()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
 
-          <td>{{ user.name }}</td>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="input-field" placeholder="John Doe" [(ngModel)]="name" />
+        </div>
 
-          <td>{{ user.email }}</td>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="input-field" placeholder="john@company.com" [(ngModel)]="email" />
+        </div>
 
-          <td>{{ user.role }}</td>
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label>Role</label>
+            <select class="input-field" [(ngModel)]="role">
+              <option value="System Admin">System Admin</option>
+              <option value="Product Manager">Product Manager</option>
+              <option value="Lead Developer">Lead Developer</option>
+              <option value="UX Designer">UX Designer</option>
+              <option value="Editor">Editor</option>
+              <option value="User">User</option>
+            </select>
+          </div>
 
-          <td>
-            <span class="status active">
-              <span class="material-icons">check_circle</span>
-              Active
-            </span>
-          </td>
+          <div class="form-group flex-1">
+            <label>Status</label>
+            <select class="input-field" [(ngModel)]="status">
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-          <td class="actions">
-            <button class="edit-btn">
-              <span class="material-icons">edit</span>
-            </button>
-
-            <button class="delete-btn" (click)="deleteUser(user.id)">
-              <span class="material-icons">delete</span>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Cancel</button>
+        <button class="btn-primary" (click)="saveUser()">
+          <span class="material-icons">save</span> Save User
+        </button>
+      </div>
+    </div>
   </div>
 </div>

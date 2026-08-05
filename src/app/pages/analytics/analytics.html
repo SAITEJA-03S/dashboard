@@ -1,45 +1,98 @@
-<app-navbar></app-navbar>
-
-<div class="analytics-container">
-  <h2>
-    <span class="material-icons">insights</span>
-    Analytics
-  </h2>
-
-  <div class="analytics-cards">
-    <div class="card">
-      <span class="material-icons icon visitors">visibility</span>
-      <div>
-        <h3>Total Visitors</h3>
-        <p>5,200</p>
-      </div>
+<div class="analytics-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Traffic & Audience Analytics</h1>
+      <p class="page-subtitle">Deep insights into visitor behavior, page views, and device demographics.</p>
     </div>
-
-    <div class="card">
-      <span class="material-icons icon sales">payments</span>
-      <div>
-        <h3>Total Sales</h3>
-        <p>$12,400</p>
+    <div class="header-actions">
+      <div class="select-wrapper">
+        <span class="material-icons">date_range</span>
+        <select [(ngModel)]="selectedRange">
+          <option value="7">Last 7 Days</option>
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+        </select>
       </div>
+      <button class="btn-primary">
+        <span class="material-icons">cloud_download</span> Export Analytics
+      </button>
     </div>
+  </div>
 
-    <div class="card">
-      <span class="material-icons icon users">group</span>
-      <div>
-        <h3>Active Users</h3>
-        <p>340</p>
+  <!-- Metric Cards -->
+  <div class="metrics-grid">
+    <div class="pro-card metric-card" *ngFor="let card of analyticsCards">
+      <div class="metric-top">
+        <div class="icon-shape" [style.background-color]="card.color + '1a'" [style.color]="card.color">
+          <span class="material-icons">{{ card.icon }}</span>
+        </div>
+        <span class="badge badge-success">{{ card.change }}</span>
+      </div>
+      <div class="metric-info">
+        <span class="metric-title">{{ card.title }}</span>
+        <h2 class="metric-val">{{ card.value }}</h2>
       </div>
     </div>
   </div>
 
-  <div class="chart-card">
-    <div class="chart-header">
-      <h3>
-        <span class="material-icons">show_chart</span>
-        Analytics Overview
-      </h3>
+  <!-- Main Traffic & Device Distribution Grid -->
+  <div class="charts-grid">
+    <div class="pro-card chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Visitor & Pageview Trends</h3>
+          <span class="sub-text">Weekly aggregate engagement</span>
+        </div>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas #trafficCanvas></canvas>
+      </div>
     </div>
 
-    <canvas id="analyticsChart"></canvas>
+    <div class="pro-card chart-card">
+      <div class="chart-header">
+        <div>
+          <h3>Device Breakdown</h3>
+          <span class="sub-text">Traffic by screen category</span>
+        </div>
+      </div>
+      <div class="canvas-wrapper doughnut-wrapper">
+        <canvas #deviceCanvas></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Performing Pages Table -->
+  <div class="pro-card table-card">
+    <div class="card-header">
+      <h3>Most Visited Pages</h3>
+      <span class="sub-text">Top pages ranked by total views</span>
+    </div>
+    <div class="table-responsive">
+      <table class="pro-table">
+        <thead>
+          <tr>
+            <th>Page URL</th>
+            <th>Total Views</th>
+            <th>Traffic Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let page of topPages">
+            <td class="font-mono text-accent">{{ page.url }}</td>
+            <td class="font-semibold">{{ page.views }}</td>
+            <td>
+              <div class="share-bar-cell">
+                <div class="bar-bg">
+                  <div class="bar-fill" [style.width]="page.percentage"></div>
+                </div>
+                <span>{{ page.percentage }}</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>

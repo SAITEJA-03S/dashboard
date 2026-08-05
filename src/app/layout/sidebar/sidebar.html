@@ -1,34 +1,100 @@
-<div class="sidebar">
-  
+<!-- Mobile Backdrop Overlay -->
+<div 
+  class="sidebar-backdrop" 
+  [class.active]="layoutService.isSidebarOpen()" 
+  (click)="closeSidebar()"
+></div>
 
-  <ul class="menu">
-    <li routerLink="dashboard">
-      <span class="material-icons">dashboard</span>
-      Dashboard
-    </li>
+<!-- Sidebar Drawer -->
+<aside class="sidebar" [class.open]="layoutService.isSidebarOpen()">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <span class="material-icons brand-icon">dashboard_customize</span>
+      <span>Menu</span>
+    </div>
+    <button class="mobile-close-btn" (click)="closeSidebar()" aria-label="Close Navigation">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
 
-    <li routerLink="users">
-      <span class="material-icons">group</span>
-      Users
-    </li>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Overview</div>
+    <ul class="menu">
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">admin_panel_settings</span>
+          <span>Executive Panel</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/analytics" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">insights</span>
+          <span>Analytics</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/report" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">bar_chart</span>
+          <span>Reports</span>
+        </a>
+      </li>
+    </ul>
 
-    <li routerLink="analytics">
-      <span class="material-icons">insights</span>
-      Analytics
-    </li>
+    <div class="nav-section-title">Management</div>
+    <ul class="menu">
+      <li>
+        <a routerLink="/users" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">group</span>
+          <span>Users</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/notifications" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">notifications</span>
+          <span>Notifications</span>
+          <span class="nav-badge" *ngIf="layoutService.unreadNotificationsCount() > 0">
+            {{ layoutService.unreadNotificationsCount() }}
+          </span>
+        </a>
+      </li>
+    </ul>
 
-    <li routerLink="settings">
-      <span class="material-icons">settings</span>
-      Settings
-    </li>
-    <li routerLink="report"><span class="material-icons">bar_chart</span> Reports</li>
+    <div class="nav-section-title">System</div>
+    <ul class="menu">
+      <li>
+        <a routerLink="/logs" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">history</span>
+          <span>Activity Logs</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/settings" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">settings</span>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/support" routerLinkActive="active" (click)="closeSidebar()">
+          <span class="material-icons">support_agent</span>
+          <span>Support Desk</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
-    <li routerLink="notifications">
-      <span class="material-icons">notifications</span> Notifications
-    </li>
-
-    <li routerLink="logs"><span class="material-icons">history</span> Logs</li>
-
-    <li routerLink="support"><span class="material-icons">support_agent</span> Support</li>
-  </ul>
-</div>
+  <div class="sidebar-footer">
+    <div class="pro-badge-box">
+      <span class="material-icons spark-icon">bolt</span>
+      <div>
+        <div class="pro-title">Pro Plan Active</div>
+        <div class="pro-sub">v2.4.0 High-Perf</div>
+      </div>
+    </div>
+  </div>
+</aside>
